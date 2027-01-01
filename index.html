@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ինքնաանդրադարձի օրագիր</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="cover-card">
+      <div class="top-badges">
+        <span class="badge-pill">🚦 ԹԳՀԳ</span>
+        <span class="badge-pill shield-badge">🛡️ Անկեղծության գոտի (Գնահատական չի դրվում)</span>
+        <span id="syncStatusBadge" class="badge-pill sync-badge">⏳ Տեղային ռեժիմ</span>
+      </div>
+      <h1 class="brand-title">MINDB<span class="power-icon">⏻</span>OK</h1>
+      <p class="subtitle">Ինքնագնահատում և վերլուծություն</p>
+
+      <div class="student-info-grid">
+        <div class="input-group">
+          <label for="studentName">👤 Անուն, Ազգանուն (պարտադիր)՝</label>
+          <input type="text" id="studentName" placeholder="Գրի՛ր քո անուն-ազգանունը..." />
+        </div>
+        <div class="input-group">
+          <label for="lessonDate">📅 Ամսաթիվ՝</label>
+          <input type="date" id="lessonDate" />
+        </div>
+        <div class="input-group">
+          <label for="sessionCode">🏷️ Դասարան</label>
+          <input type="text" id="sessionCode" placeholder="Օր․՝ 9-րդ Ա" />
+        </div>
+      </div>
+      <div id="activeStudentBanner" class="active-student-banner hidden"></div>
+    </header>
+
+    <main class="sheet-card">
+      <section class="traffic-legend">
+        <h2>🚦 Լուսացույցի գույների բնութագիրը (Նախ ծանոթացի՛ր)</h2>
+        <div class="legend-grid">
+          <div class="legend-card is-green">
+            <div class="legend-head"><span class="lamp green"></span> ԿԱՆԱՉ</div>
+            <p><strong>Լիովին հասկացա.</strong> կարողանում եմ ինքնուրույն կատարել և նույնիսկ բացատրել ընկերոջս։</p>
+          </div>
+          <div class="legend-card is-yellow">
+            <div class="legend-head"><span class="lamp yellow"></span> ԴԵՂԻՆ</div>
+            <p><strong>Մասամբ հասկացա.</strong> հասկանում եմ հիմնականը, բայց մի փոքր հուշում կամ օգնություն է պետք։</p>
+          </div>
+          <div class="legend-card is-red">
+            <div class="legend-head"><span class="lamp red"></span> ԿԱՐՄԻՐ</div>
+            <p><strong>Դժվարացա.</strong> առանց օգնության ոչինչ չի ստացվում ինձ մոտ։</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-title">Ինքնագնահատման հարցեր</h2>
+        <p class="section-desc">Ընտրի՛ր լուսացույցի այն գույնը, որն ամենաճիշտն է նկարագրում քո աշխատանքը (չկիրառվածները կարող ես բաց թողնել)։</p>
+        <div id="questionsList" class="cards-grid"></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="analyzeBtn" class="btn-primary">✨ Ուղարկել և ստանալ վերլուծությունը</button>
+        <button type="button" id="resetBtn" class="btn-secondary">🔄 Մաքրել ընտրությունը</button>
+      </div>
+
+      <section id="teacherFeedbackBox" class="feedback-box hidden">
+        <div class="feedback-header">
+          <div class="teacher-avatar">👩‍🏫</div>
+          <div class="header-text">
+            <h3>Ուսուցչի վերլուծությունը քո պատասխանների հիման վրա</h3>
+            <div class="badges-row">
+              <span id="overallScoreBadge" class="score-badge"></span>
+              <span id="honestyBadge" class="honesty-badge"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="donut-wrap">
+            <svg id="donutChart" viewBox="0 0 180 180" class="donut-svg" aria-label="Օղակաձև դիագրամա">
+              <circle cx="90" cy="90" r="64" fill="none" stroke="#e2e8f0" stroke-width="22" />
+              <circle id="donutGreen" cx="90" cy="90" r="64" fill="none" stroke="#22c55e" stroke-width="22" stroke-linecap="butt" transform="rotate(-90 90 90)" />
+              <circle id="donutYellow" cx="90" cy="90" r="64" fill="none" stroke="#facc15" stroke-width="22" stroke-linecap="butt" transform="rotate(-90 90 90)" />
+              <circle id="donutRed" cx="90" cy="90" r="64" fill="none" stroke="#ef4444" stroke-width="22" stroke-linecap="butt" transform="rotate(-90 90 90)" />
+            </svg>
+            <div class="donut-center">
+              <strong id="donutPercent">0%</strong>
+              <span>յուրացում</span>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span id="statGreen">🟢 Կանաչ՝ 0</span>
+            <span id="statYellow">🟡 Դեղին՝ 0</span>
+            <span id="statRed">🔴 Կարմիր՝ 0</span>
+          </div>
+        </div>
+
+        <div id="feedbackSummary" class="feedback-summary"></div>
+      </section>
+    </main>
+
+    <section class="history-card">
+      <div class="history-header">
+        <div>
+          <h3>📚 Պահպանված գնահատումների պատմություն</h3>
+          <p id="liveStatsText" class="live-stats">Ստացված պատասխաններ՝ 0</p>
+        </div>
+        <div class="history-controls">
+          <select id="studentFilter" class="filter-select" aria-label="Զտել ըստ սովորողի">
+            <option value="__ALL__">Բոլոր սովորողները</option>
+          </select>
+          <button type="button" id="refreshBtn" class="btn-refresh">↻ Թարմացնել</button>
+          <button type="button" id="clearHistoryBtn" class="btn-clear">Մաքրել</button>
+        </div>
+      </div>
+      <div id="historyList">
+        <p class="empty-msg">Դեռ պահպանված գրառումներ չկան։</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
