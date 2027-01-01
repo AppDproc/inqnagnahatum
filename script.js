@@ -1,5 +1,5 @@
 // Տեղադրիր քո Google Apps Script Web App URL-ը՝ բոլոր սարքերից միաժամանակյա հավաքագրման համար
-const SYNC_ENDPOINT_URL = ""; // օրինակ՝ "https://script.google.com/macros/s/.../exec"
+const SYNC_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbyCnkM9s38lA7z0Pgk4SmNgQVVQx4smVAVqOSkNGySPLCgKydwPsGt-39EY6fXF-Pc/exec"; // օրինակ՝ "https://script.google.com/macros/s/.../exec"
 const POLL_INTERVAL_MS = 10000;
 
 const QUESTIONS = [
